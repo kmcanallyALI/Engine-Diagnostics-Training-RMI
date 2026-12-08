@@ -152,6 +152,7 @@ footer{border-top:4px solid var(--blue);margin-top:50px;padding:16px 28px;color:
     <input type="text" id="nameIn" maxlength="60" placeholder="Full name" style="margin-top:8px">
     <div style="margin:12px 0"><button type="button" onclick="showCert()">Create certificate</button></div>
     <div id="certOut"></div>
+    <div id="certStatus" class="sample" aria-live="polite"></div>
   </div>
 </section>
 
@@ -195,6 +196,7 @@ function renderQuiz(){
   });
 }
 let passed = false;
+let lastScore = 0;
 function gradeQuiz(){
   let score = 0;
   QUESTIONS.forEach((item, i) => {
@@ -203,6 +205,7 @@ function gradeQuiz(){
   });
   const res = document.getElementById('result');
   passed = score >= PASS;
+  lastScore = score;
   res.className = 'result ' + (passed ? 'pass' : 'fail');
   res.textContent = 'Score: ' + score + ' of ' + QUESTIONS.length + (passed ? ' - Passed. Your certificate is unlocked below.' : ' - Not yet. You need ' + PASS + ' to pass. Review the modules and retry.');
   document.getElementById('retryBtn').style.display = passed ? 'none' : 'inline-block';
@@ -229,6 +232,23 @@ function showCert(){
     '<p class="sample">Printing is not available inside this page. Use your browser or device to save a screenshot of the certificate, or copy the text below.</p>' +
     '<button type="button" class="alt" onclick="copyCert()">Copy certificate text</button>';
   window._certText = 'Andrews Logistics - Certificate of Completion\n' + name + ' has completed Accessing Engine Diagnostics and Maintenance Documentation with a passing score.\nDate: ' + date;
+  saveAndNotify(name, date);
+}
+async function postJSON(url, data){
+  try {
+    const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+    return r.ok;
+  } catch(e) { return false; }
+}
+async function saveAndNotify(name, date){
+  const status = document.getElementById('certStatus');
+  status.textContent = 'Saving your result and sending the certificate...';
+  const [saved, sent] = await Promise.all([
+    postJSON('/.netlify/functions/record-result', {name: name, score: lastScore}),
+    postJSON('/.netlify/functions/send-certificate', {name: name, score: lastScore, date: date})
+  ]);
+  status.textContent = (saved ? 'Result saved. ' : 'Result could not be saved (the site may not be connected yet). ') +
+    (sent ? 'Certificate emailed to the course owner.' : 'Certificate email was not sent.');
 }
 function copyCert(){
   try { navigator.clipboard.writeText(window._certText); } catch(e) {}
