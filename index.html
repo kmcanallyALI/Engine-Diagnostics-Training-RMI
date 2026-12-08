@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessing Engine Diagnostics and Maintenance Documentation</title>
+<meta name="claude:search" content="Interactive Andrews Logistics training class on finding fault code troubleshooting, parts diagrams, maintenance guidelines and component locations in a service portal. Includes a quiz gated at 80% and a printable completion certificate. Red and blue on white.">
+<style>
+:root{--red:#C8102E;--blue:#003A70;--ink:#1d2430;--muted:#5b6575;--line:#e3e7ee;--soft:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:4px solid var(--red)}
+.wordmark{font-weight:800;letter-spacing:.06em;color:var(--blue);font-size:18px}
+.wordmark span{color:var(--red)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 28px;background:var(--soft);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav a{color:var(--blue);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px}
+nav a:hover,nav a:focus{background:#fff;color:var(--red)}
+main{max-width:860px;margin:0 auto;padding:28px}
+h1{color:var(--blue);font-size:28px;margin:8px 0 6px}
+h2{color:var(--blue);border-left:6px solid var(--red);padding-left:12px;margin-top:44px}
+h3{color:var(--red);margin-bottom:4px}
+.lead{color:var(--muted);font-size:17px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0;background:#fff}
+.note{background:#fdecef;border-left:4px solid var(--red);padding:12px 16px;border-radius:6px;margin:16px 0}
+.tip{background:#e8f0f9;border-left:4px solid var(--blue);padding:12px 16px;border-radius:6px;margin:16px 0}
+ol.steps{padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line)}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;text-align:center;line-height:30px}
+.obj li{margin:6px 0}
+.placeholder{display:flex;align-items:center;justify-content:center;height:90px;border:2px dashed #b9c2d0;border-radius:8px;color:var(--muted);font-size:13px;margin:10px 0;background:var(--soft)}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 18px;background:var(--red);color:#fff;font-weight:600}
+button.alt{background:var(--blue)}
+button:disabled{background:#aab3c2;cursor:not-allowed}
+button:focus-visible,nav a:focus-visible,input:focus-visible,label:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt input{margin-right:10px}
+.q{font-weight:600;margin-top:18px}
+.result{font-size:18px;font-weight:700;margin:14px 0}
+.pass{color:#1b7a3d}.fail{color:var(--red)}
+.cert{border:6px double var(--blue);padding:32px;text-align:center;margin-top:18px;background:#fff}
+.cert h3{font-size:24px;color:var(--blue)}
+.cert .name{font-size:26px;font-weight:700;color:var(--red);border-bottom:2px solid var(--ink);display:inline-block;min-width:280px;padding:4px 10px}
+input[type=text]{font:inherit;padding:10px;border:1px solid #b9c2d0;border-radius:8px;width:100%;max-width:340px}
+footer{border-top:4px solid var(--blue);margin-top:50px;padding:16px 28px;color:var(--muted);font-size:13px}
+.sample{font-size:12px;color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">ANDREWS <span>LOGISTICS</span></div>
+  <div class="sample">Technician Training</div>
+</header>
+<nav aria-label="Course sections">
+  <a href="#intro">Start</a>
+  <a href="#m1">1. Fault codes</a>
+  <a href="#m2">2. Parts &amp; diagrams</a>
+  <a href="#m3">3. Maintenance docs</a>
+  <a href="#m4">4. Component info</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#cert">Certificate</a>
+</nav>
+<main>
+
+<section id="intro">
+  <h1>Accessing Engine Diagnostics and Maintenance Documentation</h1>
+  <p class="lead">Learn how to use the service portal to pull up diagnostic trouble code (DTC) information, maintenance guidelines and detailed system specifications for a specific vehicle component.</p>
+  <div class="card">
+    <h3>By the end of this class you will be able to:</h3>
+    <ul class="obj">
+      <li>Look up a vehicle by chassis number and open a fault code's troubleshooting information.</li>
+      <li>Find parts and job information through the main group navigation and diagrams.</li>
+      <li>Open maintenance guidelines and fluid specifications.</li>
+      <li>Find component locations and zoom into location diagrams.</li>
+    </ul>
+  </div>
+  <div class="note"><strong>Safety and accuracy:</strong> A fault code is not closed until the verification steps in its troubleshooting information are complete. Do not click Close early.</div>
+  <p class="sample">Note for the course owner: replace the placeholder boxes below with screenshots from the portal before publishing to technicians.</p>
+</section>
+
+<section id="m1">
+  <h2>Module 1: Vehicle and Fault Code Search</h2>
+  <ol class="steps">
+    <li>Enter the chassis number in the <strong>chassis number</strong> field.</li>
+    <li>Click <strong>Search</strong>.</li>
+    <li>Type the fault code in the <strong>search term</strong> field. Example used in this class: <strong>P1515</strong>.</li>
+    <li>Click the matching result: <em>P1515, EGR control - Malfunction detected</em>.</li>
+    <li>Open the <strong>P1515 troubleshooting information</strong> link.</li>
+    <li>Follow the troubleshooting steps, then click <strong>Close</strong>.</li>
+    <li>Click <strong>X</strong> to leave the popup.</li>
+    <li>Search for the next fault code in the search term field. Example: <strong>P3829</strong>.</li>
+    <li>Click the matching result: <em>P3829, Tank level sensor for DEF - Persist, not valid</em>.</li>
+    <li>Open the <strong>P3829 troubleshooting information</strong> link and follow it.</li>
+    <li>Click <strong>Close</strong> only after the verification steps are complete.</li>
+    <li>Click <strong>X</strong>.</li>
+    <li>To return to the home screen, click the unit's home link (shown on the portal as the unit number and VIN).</li>
+  </ol>
+  <div class="placeholder">[Screenshot: Search screen]</div>
+  <div class="tip"><strong>Tip:</strong> Work through the codes in the order the vehicle reports them, and record each code and its outcome on the repair order.</div>
+</section>
+
+<section id="m2">
+  <h2>Module 2: Vehicle Parts and Diagrams</h2>
+  <ol class="steps">
+    <li>Open <strong>Chassis (0100)</strong> from the main group navigation by clicking its image.</li>
+    <li>On a component image, click the <strong>yellow</strong> side for job-related information and the <strong>blue</strong> side for parts-related information. If there is no job information, the portal will take you to the parts diagram.</li>
+    <li>Expand the <strong>Plug</strong> part row.</li>
+    <li>Open the <strong>exhaust unit</strong> diagram.</li>
+    <li>Click <em>replace EAS exhaust unit (EAS)</em>, then open that job with its eye icon.</li>
+    <li>Click <strong>X</strong> to close the job.</li>
+    <li>From the main group navigation, select the group you need. The groups in this class are: Engine installation (0450), Ancillary parts (0470), Brake system (0700), Electrical system (0800), Engine auxiliaries (0430), Engine (0400), Rear axle (0300) and Front axle (0200).</li>
+  </ol>
+  <div class="placeholder">[Screenshot: Chassis (0100) image with yellow and blue sides]</div>
+</section>
+
+<section id="m3">
+  <h2>Module 3: Maintenance Documents</h2>
+  <ol class="steps">
+    <li>Click <strong>Maintenance</strong>.</li>
+    <li>Click <strong>Documents</strong>.</li>
+    <li>Click <strong>Maintenance Guidelines</strong> and read it. Click <strong>X</strong> when finished.</li>
+    <li>Click <strong>Specification, engine oil</strong> to check the required oil spec. Click <strong>X</strong> when finished.</li>
+    <li>Click the unit's home link to return to the home screen.</li>
+  </ol>
+  <div class="placeholder">[Screenshot: Maintenance Documents list]</div>
+</section>
+
+<section id="m4">
+  <h2>Module 4: Component Information</h2>
+  <ol class="steps">
+    <li>Click <strong>System and component information</strong>.</li>
+    <li>Click the component location, for example <em>Location, Solenoid valve injector cylinder 5 (B425)</em>.</li>
+    <li>Zoom in on the injector location diagram to confirm where the component sits.</li>
+    <li>Click <strong>X</strong> to close.</li>
+  </ol>
+  <div class="placeholder">[Screenshot: Injector location diagram]</div>
+</section>
+
+<section id="quiz">
+  <h2>Knowledge Check</h2>
+  <p>Ten questions. You need <strong>80% (8 of 10)</strong> to pass and earn your certificate. You may retake the quiz.</p>
+  <form id="quizForm" onsubmit="return false"></form>
+  <button id="gradeBtn" type="button">Submit answers</button>
+  <div id="result" class="result" aria-live="polite"></div>
+  <button id="retryBtn" type="button" class="alt" style="display:none" onclick="resetQuiz()">Retry quiz</button>
+</section>
+
+<section id="cert">
+  <h2>Certificate of Completion</h2>
+  <div id="certGate" class="note">Pass the knowledge check with 80% or higher to unlock your certificate.</div>
+  <div id="certArea" style="display:none">
+    <label for="nameIn"><strong>Enter your full name:</strong></label><br>
+    <input type="text" id="nameIn" maxlength="60" placeholder="Full name" style="margin-top:8px">
+    <div style="margin:12px 0"><button type="button" onclick="showCert()">Create certificate</button></div>
+    <div id="certOut"></div>
+  </div>
+</section>
+
+</main>
+<footer>Andrews Logistics &middot; Technician Training &middot; Accessing Engine Diagnostics and Maintenance Documentation</footer>
+
+<script>
+const QUESTIONS = [
+  {q:"Which field do you use first to find a vehicle in the portal?", o:["Search term","Chassis number","Main group navigation","Documents"], a:1},
+  {q:"In the example, what fault code is searched first?", o:["P3829","P1515","P0100","P0450"], a:1},
+  {q:"What does P1515 describe in this class?", o:["DEF tank level","Front axle","EGR control - Malfunction detected","Engine oil spec"], a:2},
+  {q:"When should you click Close on a troubleshooting job?", o:["As soon as you open it","Only after the troubleshooting steps and verification steps are complete","Before you follow any steps","Never"], a:1},
+  {q:"On a component image, what does the yellow side show?", o:["Parts information","Job-related information","Maintenance guidelines","Component location"], a:1},
+  {q:"If a component has no job information, what does the portal do?", o:["Shows an error and stops","Reroutes you to the parts diagram","Closes the portal","Asks for a new chassis number"], a:1},
+  {q:"Which main group is Chassis?", o:["0400","0450","0100","0800"], a:2},
+  {q:"Where do you find the engine oil specification?", o:["Maintenance, then Documents, then Specification, engine oil","Search term field","Electrical system (0800)","Location diagram"], a:0},
+  {q:"What do you do after reading Maintenance Guidelines?", o:["Click Close on the whole portal","Click X to close the document","Re-enter the chassis number","Print it from the browser"], a:1},
+  {q:"Which menu opens the location of Solenoid valve injector cylinder 5 (B425)?", o:["System and component information","Engine installation (0450)","Maintenance Documents","Chassis (0100)"], a:0}
+];
+const PASS = 8;
+const form = document.getElementById('quizForm');
+function renderQuiz(){
+  form.innerHTML = '';
+  QUESTIONS.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    const p = document.createElement('div');
+    p.className = 'q';
+    p.textContent = (i+1) + '. ' + item.q;
+    d.appendChild(p);
+    item.o.forEach((txt, j) => {
+      const lab = document.createElement('label');
+      lab.className = 'opt';
+      const r = document.createElement('input');
+      r.type = 'radio'; r.name = 'q' + i; r.value = j;
+      lab.appendChild(r);
+      lab.appendChild(document.createTextNode(txt));
+      d.appendChild(lab);
+    });
+    form.appendChild(d);
+  });
+}
+let passed = false;
+function gradeQuiz(){
+  let score = 0;
+  QUESTIONS.forEach((item, i) => {
+    const sel = form.querySelector('input[name="q' + i + '"]:checked');
+    if (sel && Number(sel.value) === item.a) score++;
+  });
+  const res = document.getElementById('result');
+  passed = score >= PASS;
+  res.className = 'result ' + (passed ? 'pass' : 'fail');
+  res.textContent = 'Score: ' + score + ' of ' + QUESTIONS.length + (passed ? ' - Passed. Your certificate is unlocked below.' : ' - Not yet. You need ' + PASS + ' to pass. Review the modules and retry.');
+  document.getElementById('retryBtn').style.display = passed ? 'none' : 'inline-block';
+  document.getElementById('certGate').style.display = passed ? 'none' : 'block';
+  document.getElementById('certArea').style.display = passed ? 'block' : 'none';
+  if (passed) document.getElementById('cert').scrollIntoView({behavior:'smooth'});
+}
+function resetQuiz(){
+  renderQuiz();
+  document.getElementById('result').textContent = '';
+  document.getElementById('retryBtn').style.display = 'none';
+}
+document.getElementById('gradeBtn').addEventListener('click', gradeQuiz);
+function showCert(){
+  const name = document.getElementById('nameIn').value.trim();
+  if (!name) { document.getElementById('certOut').textContent = 'Please enter your name.'; return; }
+  const date = new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
+  document.getElementById('certOut').innerHTML =
+    '<div class="cert"><div class="wordmark">ANDREWS <span>LOGISTICS</span></div>' +
+    '<h3>Certificate of Completion</h3>' +
+    '<p>This certifies that</p><div class="name">' + escapeHtml(name) + '</div>' +
+    '<p>has completed <strong>Accessing Engine Diagnostics and Maintenance Documentation</strong> with a passing score.</p>' +
+    '<p>Date: ' + date + '</p></div>' +
+    '<p class="sample">Printing is not available inside this page. Use your browser or device to save a screenshot of the certificate, or copy the text below.</p>' +
+    '<button type="button" class="alt" onclick="copyCert()">Copy certificate text</button>';
+  window._certText = 'Andrews Logistics - Certificate of Completion\n' + name + ' has completed Accessing Engine Diagnostics and Maintenance Documentation with a passing score.\nDate: ' + date;
+}
+function copyCert(){
+  try { navigator.clipboard.writeText(window._certText); } catch(e) {}
+}
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+renderQuiz();
+</script>
+</body>
+</html>
