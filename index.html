@@ -44,6 +44,18 @@ button:focus-visible,nav a:focus-visible,input:focus-visible,label:focus-visible
 input[type=text]{font:inherit;padding:10px;border:1px solid #b9c2d0;border-radius:8px;width:100%;max-width:340px}
 footer{border-top:4px solid var(--blue);margin-top:50px;padding:16px 28px;color:var(--muted);font-size:13px}
 .sample{font-size:12px;color:var(--muted);font-style:italic}
+
+.imgwrap{position:relative;width:100%;margin:10px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:crosshair;user-select:none}
+.imgwrap img{display:block;width:100%;height:auto}
+.marker{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--red);border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none}
+.target{position:absolute;border:3px solid #1b7a3d;border-radius:6px;pointer-events:none;display:none}
+.target.show{display:block}
+.choice{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin:8px 0;font-weight:500}
+.choice:hover{border-color:var(--blue)}
+.fb{margin:12px 0;padding:10px 14px;border-radius:6px;font-weight:600}
+.fb.good{background:#e7f5ec;color:#1b6b38}
+.fb.bad{background:#fdecef;color:var(--red)}
+.ex-status{font-weight:600;min-height:1.5em}
 </style>
 </head>
 <body>
@@ -57,6 +69,7 @@ footer{border-top:4px solid var(--blue);margin-top:50px;padding:16px 28px;color:
   <a href="#m2">2. Parts &amp; diagrams</a>
   <a href="#m3">3. Maintenance docs</a>
   <a href="#m4">4. Component info</a>
+  <a href="#practice">Practice</a>
   <a href="#quiz">Quiz</a>
   <a href="#cert">Certificate</a>
 </nav>
@@ -133,6 +146,18 @@ footer{border-top:4px solid var(--blue);margin-top:50px;padding:16px 28px;color:
     <li>Click <strong>X</strong> to close.</li>
   </ol>
   <figure><img src="images/injector-location-zoom.jpg" alt="Zoomed injector location diagram for cylinder 5" style="width:100%;border:1px solid #e3e7ee;border-radius:8px"></figure>
+</section>
+
+<section id="practice">
+  <h2>Practice</h2>
+  <p>Two kinds of practice: clicking through real portal screens, and a short branching scenario. Nothing here is recorded, so try it as often as you need.</p>
+
+  <h3>Part A: Where do you click?</h3>
+  <div id="clickEx"></div>
+
+  <h3>Part B: Scenario, DEF tank level sensor (P3829)</h3>
+  <div class="card" id="scenario"></div>
+  <p class="sample">This scenario is a paraphrased practice version of the P3829 example. The portal's troubleshooting steps always take priority.</p>
 </section>
 
 <section id="quiz">
@@ -257,6 +282,154 @@ function escapeHtml(s){
   return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 renderQuiz();
+
+// ---------- Practice Part A: click the right place on real screenshots ----------
+const CLICK_EXERCISES = [
+  {img:"images/chassis-diagram-job-and-parts.jpg", alt:"Portal home screen with the chassis number field and search button",
+   prompt:"Enter a chassis number and start the search. Where do you click?",
+   box:{x:28.4,y:1.5,w:6.2,h:9}, ok:"Yes. That is the Search button for the chassis number field.",
+   hint:"Look at the top left of the screen, beside the chassis number field."},
+  {img:"images/chassis-diagram-job-and-parts.jpg", alt:"Portal home screen with the search term field showing P3829",
+   prompt:"The search term field already shows P3829. Which button runs the fault code search?",
+   box:{x:55.6,y:1.5,w:6.2,h:9}, ok:"Yes. That is the search button beside the search term field.",
+   hint:"It is the magnifier icon at the top, to the right of the search term field."},
+  {img:"images/chassis-diagram-job-and-parts.jpg", alt:"Portal home screen with main group navigation",
+   prompt:"Open Chassis (0100) from the main group navigation. Where do you click?",
+   box:{x:10,y:72,w:10,h:12}, ok:"Yes. Chassis (0100) is the first icon in the main group navigation.",
+   hint:"It is the first icon in the top row of the main group navigation, marked 0100."},
+  {img:"images/maintenance-documents-list.jpg", alt:"Maintenance documents list",
+   prompt:"Open the Specification, engine oil document. Where do you click?",
+   box:{x:13,y:57,w:20,h:5}, ok:"Yes. That is the Specification, engine oil entry.",
+   hint:"Look near the bottom of the list, under Maintenance Guidelines."}
+];
+
+function buildClickExercises(){
+  const host = document.getElementById('clickEx');
+  host.innerHTML = '';
+  CLICK_EXERCISES.forEach((ex, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<div class="q">Exercise ' + (i+1) + ' of ' + CLICK_EXERCISES.length + ': ' + ex.prompt + '</div>';
+    const wrap = document.createElement('div');
+    wrap.className = 'imgwrap';
+    const img = document.createElement('img');
+    img.src = ex.img; img.alt = ex.alt; img.loading = 'lazy';
+    wrap.appendChild(img);
+    const target = document.createElement('div');
+    target.className = 'target';
+    target.style.left = ex.box.x + '%'; target.style.top = ex.box.y + '%';
+    target.style.width = ex.box.w + '%'; target.style.height = ex.box.h + '%';
+    wrap.appendChild(target);
+    card.appendChild(wrap);
+    const status = document.createElement('div');
+    status.className = 'ex-status';
+    status.setAttribute('aria-live', 'polite');
+    card.appendChild(status);
+    const btnRow = document.createElement('div');
+    btnRow.style.margin = '6px 0';
+    const reveal = document.createElement('button');
+    reveal.type = 'button'; reveal.className = 'alt'; reveal.textContent = 'Show me';
+    reveal.style.display = 'none';
+    reveal.onclick = () => { target.classList.add('show'); status.className = 'ex-status'; status.textContent = 'The correct spot is outlined in green.'; };
+    btnRow.appendChild(reveal);
+    card.appendChild(btnRow);
+    let wrong = 0, done = false;
+    wrap.addEventListener('click', (e) => {
+      if (done) return;
+      const r = wrap.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width) * 100;
+      const py = ((e.clientY - r.top) / r.height) * 100;
+      const m = document.createElement('div');
+      m.className = 'marker'; m.style.left = px + '%'; m.style.top = py + '%';
+      wrap.appendChild(m);
+      setTimeout(() => m.remove(), 900);
+      const inside = px >= ex.box.x && px <= ex.box.x + ex.box.w && py >= ex.box.y && py <= ex.box.y + ex.box.h;
+      if (inside) {
+        done = true;
+        target.classList.add('show');
+        status.className = 'ex-status pass';
+        status.textContent = ex.ok;
+        reveal.style.display = 'none';
+      } else {
+        wrong++;
+        status.className = 'ex-status fail';
+        status.textContent = wrong < 2 ? 'Not quite. Try another spot.' : 'Not quite. Hint: ' + ex.hint;
+        if (wrong >= 2) reveal.style.display = 'inline-block';
+      }
+    });
+    host.appendChild(card);
+  });
+}
+
+// ---------- Practice Part B: branching scenario ----------
+const SCENARIO = {
+  start: {
+    text: "A unit shows P3829, Tank level sensor for DEF - Persist, not valid. What is your first move?",
+    choices: [
+      {t:"Open the P3829 troubleshooting information and follow it", ok:true, fb:"Right. The portal's troubleshooting steps come first.", next:"inspect"},
+      {t:"Replace the DEF tank level sensor", ok:false, fb:"Not yet. Don't replace a part until the troubleshooting points to it."},
+      {t:"Click Close", ok:false, fb:"Close comes last, after the steps and verification are done."}
+    ]
+  },
+  inspect: {
+    text: "The troubleshooting asks you to visually check the DEF level in the tank. The level is low, and the procedure asks whether it is above its threshold. It isn't. What now?",
+    choices: [
+      {t:"Follow the 'no' path: top up with fresh DEF, then go back to the check", ok:true, fb:"Right. Once the tank is topped up, the procedure sends you back to the check.", next:"verify"},
+      {t:"Replace the sensor", ok:false, fb:"Not yet. The level check comes before any sensor replacement."},
+      {t:"Skip the check and click Close", ok:false, fb:"Don't skip steps. Close only after the verification passes."}
+    ]
+  },
+  verify: {
+    text: "You top up the tank and repeat the check. The code clears. Should you click Close?",
+    choices: [
+      {t:"Yes, the code is cleared", ok:false, fb:"Not yet. The job isn't complete until the verification steps pass."},
+      {t:"No, run the repair verification steps first, and Close only when they pass", ok:true, fb:"Correct. Verification is part of the job, not an extra.", next:"done"}
+    ]
+  },
+  done: {
+    text: "Scenario complete. Follow the steps in order, verify before you click Close, and when you are unsure, follow the portal exactly.",
+    choices: []
+  }
+};
+
+function renderScenario(nodeId, feedback){
+  const node = SCENARIO[nodeId];
+  const host = document.getElementById('scenario');
+  host.innerHTML = '';
+  const q = document.createElement('p');
+  q.className = 'q'; q.textContent = node.text;
+  host.appendChild(q);
+  if (feedback) {
+    const fb = document.createElement('div');
+    fb.className = 'fb ' + (feedback.ok ? 'good' : 'bad');
+    fb.textContent = feedback.text;
+    host.appendChild(fb);
+  }
+  if (feedback && feedback.ok && feedback.next) {
+    const nxt = document.createElement('button');
+    nxt.type = 'button'; nxt.textContent = 'Continue';
+    nxt.onclick = () => renderScenario(feedback.next);
+    host.appendChild(nxt);
+  } else if (node.choices.length) {
+    node.choices.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice'; b.textContent = c.t;
+      b.onclick = () => {
+        if (c.ok) renderScenario(nodeId, {ok:true, text:c.fb, next:c.next});
+        else renderScenario(nodeId, {ok:false, text:c.fb});
+      };
+      host.appendChild(b);
+    });
+  } else {
+    const again = document.createElement('button');
+    again.type = 'button'; again.className = 'alt'; again.textContent = 'Start the scenario again';
+    again.onclick = () => renderScenario('start');
+    host.appendChild(again);
+  }
+}
+
+buildClickExercises();
+renderScenario('start');
 </script>
 </body>
 </html>
